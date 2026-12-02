@@ -19,7 +19,7 @@ app = FastAPI(
 # Configure allowed frontend domains
 origins = os.getenv(
     "CORS_ORIGINS",
-    "https://thennadu.lovestoblog.com" //http://127.0.0.1:8080,http://localhost:8080,
+    "https://thennadu.lovestoblog.com"
 ).split(",")
 
 app.add_middleware(
