@@ -28,7 +28,7 @@ app.add_middleware(
     allow_origins=[origin.strip() for origin in origins],
     allow_credentials=True,
     allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"]
+    allow_headers=["*"]
 )
 
 class BirthDetails(BaseModel):
