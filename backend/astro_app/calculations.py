@@ -36,7 +36,7 @@ PLANETS = {
     "Jupiter": swe.JUPITER,
     "Venus": swe.VENUS,
     "Saturn": swe.SATURN,
-    "Rahu": swe.TRUE_NODE
+    "Rahu": swe.MEAN_NODE #"Rahu": swe.TRUE_NODE
 }
 
 SIGN_SIZE = 30.0
@@ -64,7 +64,7 @@ def get_nakshatra(longitude):
         "pada": pada
     }
 
-def get_planet_details(name, longitude, ascendant_sign):
+def get_planet_details(name, longitude, ascendant_sign, speed=None):
     longitude = normalize(longitude)
 
     sign_index = get_sign(longitude)
@@ -80,7 +80,11 @@ def get_planet_details(name, longitude, ascendant_sign):
         "house": (
             (sign_index - ascendant_sign) % 12
         ) + 1,
-        "nakshatra": get_nakshatra(longitude)
+        "nakshatra": get_nakshatra(longitude),
+         "retrograde": (
+                    speed < 0 if speed is not None
+                        else name in ("Rahu", "Ketu")
+                    )
     }
 
 def calculate_chart(
@@ -153,12 +157,14 @@ def calculate_chart(
             )
 
             planet_longitude = result[0]
+            speed = result[3]
 
             planets.append(
                 get_planet_details(
                     name,
                     planet_longitude,
-                    ascendant_sign
+                    ascendant_sign,
+                    speed
                 )
             )
 
@@ -196,5 +202,5 @@ def calculate_chart(
             "ephemeris": "Moshier"
         },
         "lagna": ascendant_details,
-        "planets": planets
-    }
+        "planets": planets       
+}
