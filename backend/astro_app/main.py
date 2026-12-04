@@ -76,7 +76,15 @@ def generate_chart(data: BirthDetails):
 
     try:
 
+        # ---------------------------------
+        # VALIDATE TIMEZONE
+        # ---------------------------------
+
         ZoneInfo(data.timezone)
+
+        # ---------------------------------
+        # BASE CHART CALCULATION
+        # ---------------------------------
 
         result = calculate_chart(
             birth_date=data.birth_date,
@@ -85,52 +93,53 @@ def generate_chart(data: BirthDetails):
             latitude=data.latitude,
             longitude=data.longitude
         )
-            # ---------------------------------
-    # RASI AND NAVAMSA CHART
-    # ---------------------------------
 
-    ascendant = result["lagna"]
+        # ---------------------------------
+        # RASI AND NAVAMSA CHART
+        # ---------------------------------
 
-    planets = result["planets"]
+        ascendant = result["lagna"]
 
-    rasi_chart = build_rasi_chart(
-        ascendant,
-        planets
-    )
+        planets = result["planets"]
 
-    navamsa_chart = build_navamsa_chart(
-        ascendant,
-        planets
-    )
+        rasi_chart = build_rasi_chart(
+            ascendant,
+            planets
+        )
 
-    # ---------------------------------
-    # VIMSHOTTARI DASHA
-    # ---------------------------------
+        navamsa_chart = build_navamsa_chart(
+            ascendant,
+            planets
+        )
 
-    birth_datetime = datetime.fromisoformat(
-        result["birth_details"]["utc_datetime"]
-    )
+        # ---------------------------------
+        # VIMSHOTTARI DASHA
+        # ---------------------------------
 
-    moon = next(
-        planet for planet in planets
-        if planet["planet"] == "Moon"
-    )
+        birth_datetime = datetime.fromisoformat(
+            result["birth_details"]["utc_datetime"]
+        )
 
-    dasha = calculate_vimshottari_dasha(
-        moon_longitude=moon["longitude"],
-        birth_datetime=birth_datetime
-    )
+        moon = next(
+            planet for planet in planets
+            if planet["planet"] == "Moon"
+        )
 
-    # ---------------------------------
-    # ADD RESULTS TO API RESPONSE
-    # ---------------------------------
+        dasha = calculate_vimshottari_dasha(
+            moon_longitude=moon["longitude"],
+            birth_datetime=birth_datetime
+        )
 
-    result["rasi_chart"] = rasi_chart
+        # ---------------------------------
+        # ADD RESULTS TO API RESPONSE
+        # ---------------------------------
 
-    result["navamsa_chart"] = navamsa_chart
+        result["rasi_chart"] = rasi_chart
 
-    result["vimshottari_dasha"] = dasha
-    
+        result["navamsa_chart"] = navamsa_chart
+
+        result["vimshottari_dasha"] = dasha
+
         return {
             "success": True,
             "data": result
