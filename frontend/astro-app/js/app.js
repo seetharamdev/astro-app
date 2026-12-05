@@ -11,7 +11,12 @@ form.addEventListener("submit", async function(event) {
     const output = document.getElementById("output");
 
     loading.textContent = "Calculating horoscope...";
+
     output.textContent = "";
+
+    document.getElementById("rasiChart").innerHTML = "";
+    document.getElementById("navamsaChart").innerHTML = "";
+    document.getElementById("dashaDetails").innerHTML = "";
 
     const payload = {
         birth_date: document.getElementById("birth_date").value,
@@ -44,8 +49,29 @@ form.addEventListener("submit", async function(event) {
             );
         }
 
+        const data = result.data;
+
+        if (!data.rasi_chart ||
+            !data.navamsa_chart ||
+            !data.vimshottari_dasha) {
+
+            throw new Error(
+                "API response is missing chart or dasha data."
+            );
+        }
+
+        // Render Rasi D1
+        renderRasiChart(data);
+
+        // Render Navamsa D9
+        renderNavamsaChart(data);
+
+        // Render Vimshottari Dasha
+        renderDasha(data);
+
+        // Keep JSON available for debugging
         output.textContent = JSON.stringify(
-            result.data,
+            data,
             null,
             2
         );

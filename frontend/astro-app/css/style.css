@@ -57,3 +57,200 @@ pre {
     padding: 15px;
     border-radius: 6px;
 }
+
+#chartResults {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.horoscope-section {
+    margin: 30px 0;
+    padding: 20px;
+    background: #fffdf8;
+    border: 1px solid #e4d7c1;
+    border-radius: 12px;
+}
+
+.horoscope-section h3 {
+    text-align: center;
+    color: #704214;
+    margin-bottom: 20px;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(105px, auto));
+    border: 2px solid #8b5e34;
+    background: #fffaf0;
+}
+
+.chart-cell {
+    border: 1px solid #b99a70;
+    padding: 8px;
+    text-align: center;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 5px;
+}
+
+.lagna-cell {
+    background: #fff0cf;
+    border: 2px solid #b76e00;
+}
+
+.sign-name {
+    font-weight: bold;
+    color: #704214;
+    font-size: 14px;
+}
+
+.house-number {
+    font-size: 11px;
+    color: #777;
+}
+
+.planet-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+}
+
+.planet-item {
+    background: #f1e4cf;
+    color: #4b321b;
+    border-radius: 5px;
+    padding: 4px 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.planet-item small {
+    display: block;
+    font-size: 10px;
+    font-weight: normal;
+}
+
+.empty-sign {
+    color: #c4b59e;
+}
+
+.chart-center {
+    grid-column: 2 / 4;
+    grid-row: 2 / 4;
+    border: 1px solid #b99a70;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    color: #704214;
+    background: #f9efdF;
+}
+
+.dasha-summary,
+.current-dasha {
+    background: #fff5df;
+    border: 1px solid #e6d1a9;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.current-dasha {
+    line-height: 1.8;
+}
+
+.mahadasha-item {
+    border: 1px solid #e2d5c2;
+    border-radius: 8px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.mahadasha-item summary {
+    cursor: pointer;
+    padding: 14px;
+    background: #faf2e5;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.active-mahadasha {
+    background: #f5dfb8 !important;
+    color: #6c3c00;
+}
+
+.antardasha-list {
+    padding: 12px;
+    overflow-x: auto;
+}
+
+.antardasha-list table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.antardasha-list th,
+.antardasha-list td {
+    padding: 9px;
+    border: 1px solid #e5dfd5;
+    text-align: left;
+    font-size: 13px;
+}
+
+.antardasha-list th {
+    background: #f7eee0;
+}
+
+.active-antardasha {
+    background: #fff0c7;
+    font-weight: bold;
+}
+
+.json-debug {
+    margin: 20px 0;
+}
+
+.json-debug pre {
+    max-height: 400px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+
+    .chart-grid {
+        grid-template-rows: repeat(4, minmax(85px, auto));
+    }
+
+    .chart-cell {
+        padding: 4px;
+    }
+
+    .sign-name {
+        font-size: 11px;
+    }
+
+    .house-number {
+        font-size: 9px;
+    }
+
+    .planet-item {
+        font-size: 10px;
+        padding: 3px;
+    }
+
+    .chart-center {
+        font-size: 12px;
+    }
+
+}
